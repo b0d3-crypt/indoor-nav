@@ -1,0 +1,31 @@
+name: indoor_nav
+description: App experimental de mapeamento de deslocamento indoor via dead reckoning.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Acelerômetro (detecção de passos)
+  sensors_plus: ^4.0.2
+
+  # Bússola / magnetômetro
+  flutter_compass: ^0.7.0
+
+  # Permissões em tempo de execução (Android 10+)
+  permission_handler: ^11.3.0
+
+  # Gerenciamento de estado
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

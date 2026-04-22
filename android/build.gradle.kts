@@ -1,0 +1,38 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+val newBuildDir: Directory =
+    rootProject.layout.buildDirectory
+        .dir("../../build")
+        .get()
+rootProject.layout.buildDirectory.value(newBuildDir)
+
+subprojects {
+    val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
+    project.layout.buildDirectory.value(newSubprojectBuildDir)
+}
+subprojects {
+    afterEvaluate {
+        if (extensions.findByName("android") != null) {
+            val android = extensions.getByName("android") as com.android.build.gradle.BaseExtension
+            if (android.namespace.isNullOrEmpty()) {
+                android.namespace = project.group.toString()
+            }
+            // Garante compileSdk >= 31 em todas as dependências (ex: flutter_compass)
+            if (android.compileSdkVersion?.removePrefix("android-")?.toIntOrNull() ?: 0 < 35) {
+                android.compileSdkVersion(35)
+            }
+        }
+    }
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register<Delete>("clean") {
+    delete(rootProject.layout.buildDirectory)
+}
