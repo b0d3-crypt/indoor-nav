@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../state/position_notifier.dart';
 import '../widgets/control_panel.dart';
 import '../widgets/map_painter.dart';
+import '../widgets/sensor_overlay.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -78,16 +79,21 @@ class _MapScreenState extends State<MapScreen> {
                     _scale = (_scale * details.scale).clamp(20.0, 200.0);
                   });
                 },
-                child: Container(
-                  color: Colors.grey[100],
-                  child: CustomPaint(
-                    painter: MapPainter(
-                      trail: notifier.trail,
-                      currentPosition: notifier.currentPosition,
-                      scale: _scale,
+                child: Stack(
+                  children: [
+                    Container(
+                      color: Colors.grey[100],
+                      child: CustomPaint(
+                        painter: MapPainter(
+                          trail: notifier.trail,
+                          currentPosition: notifier.currentPosition,
+                          scale: _scale,
+                        ),
+                        child: const SizedBox.expand(),
+                      ),
                     ),
-                    child: const SizedBox.expand(),
-                  ),
+                    if (notifier.isTracking) const SensorOverlay(),
+                  ],
                 ),
               );
             },

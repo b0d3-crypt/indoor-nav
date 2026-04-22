@@ -23,9 +23,9 @@ class IndoorNavApp extends StatelessWidget {
         Provider(create: (_) => CompassRepository()),
         Provider(
             create: (_) => StepDetector(
-                  threshold: 2.0, // m/s² acima da gravidade estimada; aumente se detectar passos fantasmas
+                  threshold: 1.2, // m/s² acima da gravidade estimada; aumente se detectar passos fantasmas
                   cooldownMs: 250, // mínimo entre passos; aumente se contar passo duplo
-                  alpha: 0.85, // filtro de gravidade; reduza se o telefone mudar de orientação com frequência
+                  alpha: 0.96,    // filtro de gravidade; constante de tempo ~500ms com gameInterval
                 )),
         Provider(
             create: (_) => DeadReckoningService(
